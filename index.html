@@ -133,6 +133,17 @@ button{
     box-shadow:0 5px 20px rgba(0,0,0,.1);
 }
 
+/* CHEAT */
+
+#loveCheat{
+    cursor:pointer;
+    transition:.3s;
+}
+
+#loveCheat:hover{
+    transform:scale(1.08);
+}
+
 /* HEART */
 
 .heart{
@@ -281,7 +292,7 @@ h1,
 
     <div class="card">
 
-        <h1> ❤️ Tangkap Hati ❤️</h1>
+        <h1>❤️ Tangkap Hati ❤️</h1>
 
         <p class="subtitle">
             Tangkap 50 hati dalam 10 detik!
@@ -304,7 +315,8 @@ h1,
             ⏰ <span id="timer">10</span>s
         </div>
 
-        <div class="hud-box">
+        <!-- CHEAT -->
+        <div class="hud-box" id="loveCheat" onclick="cheatWin()">
             ❤️ <span id="score">0</span>/50
         </div>
 
@@ -367,11 +379,14 @@ Btw tau gak kenapa minyak namanya Bimoli? 🤭
 Karena "Be My Only"
 itu kamuuu ❤️`;
 
-const winText = `WOWWWW KERENNN 🎉💕
+const winText = `SELAMAT ATAS KEMENANGANMU 🎉💕
 
-Kamu berhasil nangkep 50 hati ❤️
+Kamu berhasil menangkap semua hati ❤️
 
-Fix kamu jago bikin orang jatuh cinta 😋✨`;
+Sebagai hadiah...
+Aku kasih 1 permintaan 😋
+
+Tapi yang aku bisa yaa hehe 🤭✨`;
 
 /* =========================
    BACKGROUND HEART
@@ -557,12 +572,91 @@ function typeWriter(
 }
 
 /* =========================
+   CHEAT MODE
+========================= */
+
+function cheatWin(){
+
+    if(!active) return;
+
+    active = false;
+
+    let cheatScore = score;
+
+    const autoFill = setInterval(()=>{
+
+        cheatScore++;
+
+        score = cheatScore;
+
+        document.getElementById('score')
+        .textContent = score;
+
+        createCheatEffect();
+
+        if(cheatScore >= target){
+
+            clearInterval(autoFill);
+
+            setTimeout(()=>{
+                winGame();
+            },500);
+
+        }
+
+    },20);
+}
+
+/* =========================
+   LOVE EFFECT
+========================= */
+
+function createCheatEffect(){
+
+    const love =
+    document.createElement('div');
+
+    love.innerHTML = '❤️';
+
+    love.style.position = 'fixed';
+
+    love.style.left =
+    (window.innerWidth / 2) + 'px';
+
+    love.style.top = '60px';
+
+    love.style.fontSize = '2rem';
+
+    love.style.zIndex = '9999';
+
+    love.style.pointerEvents = 'none';
+
+    love.style.transition =
+    'all .8s ease';
+
+    document.body.appendChild(love);
+
+    setTimeout(()=>{
+
+        love.style.transform =
+        `translateY(${Math.random()*300+100}px)
+         translateX(${Math.random()*250-125}px)
+         scale(2) rotate(${Math.random()*90-45}deg)`;
+
+        love.style.opacity = '0';
+
+    },10);
+
+    setTimeout(()=>{
+        love.remove();
+    },800);
+}
+
+/* =========================
    WIN
 ========================= */
 
 function winGame(){
-
-    active = false;
 
     clearInterval(timerInterval);
 
