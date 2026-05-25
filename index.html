@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tangkap 50 Hati ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:
+    'Poppins',
+    'Segoe UI Emoji',
+    'Apple Color Emoji',
+    'Noto Color Emoji',
+    sans-serif;
+
+    background:linear-gradient(135deg,#ff9a9e,#fecfef,#ffdde1);
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* BACKGROUND */
+
+.bg-hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+.bg-heart{
+    position:absolute;
+    font-size:2rem;
+    opacity:.35;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+/* CARD */
+
+.container{
+    width:100%;
+    max-width:450px;
+    padding:20px;
+    z-index:2;
+}
+
+.card{
+    background:white;
+    padding:40px 30px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.1);
+}
+
+h1{
+    color:#ff4081;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#666;
+    margin-bottom:30px;
+}
+
+/* BUTTON */
+
+button{
+    border:none;
+    outline:none;
+    cursor:pointer;
+    font-family:'Poppins',sans-serif;
+}
+
+.btn{
+    background:linear-gradient(135deg,#ff4081,#ff80ab);
+    color:white;
+    padding:15px 40px;
+    border-radius:50px;
+    font-size:1.1rem;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* GAME */
+
+#game-area{
+    display:none;
+    position:fixed;
+    inset:0;
+}
+
+.hud{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:20px;
+    z-index:10;
+}
+
+.hud-box{
+    background:white;
+    padding:12px 20px;
+    border-radius:20px;
+    font-weight:bold;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+/* HEART */
+
+.heart{
+    position:absolute;
+    font-size:2.5rem;
+    cursor:pointer;
+    user-select:none;
+    animation:pop .2s ease;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0);
+    }
+    to{
+        transform:scale(1);
+    }
+}
+
+/* EMOJI FIX */
+
+.heart,
+.bg-heart,
+.modal-emoji,
+.hud-box,
+h1,
+.modal-title,
+.modal-text{
+    font-family:
+    'Segoe UI Emoji',
+    'Apple Color Emoji',
+    'Noto Color Emoji',
+    sans-serif;
+}
+
+/* MODAL */
+
+#modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    justify-content:center;
+    align-items:center;
+    z-index:100;
+}
+
+.modal-box{
+    width:90%;
+    max-width:400px;
+    background:white;
+    border-radius:30px;
+    padding:35px 25px;
+    text-align:center;
+    animation:show .4s ease;
+}
+
+@keyframes show{
+    from{
+        transform:translateY(40px);
+        opacity:0;
+    }
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+.modal-emoji{
+    font-size:4rem;
+    margin-bottom:15px;
+}
+
+.modal-title{
+    color:#ff4081;
+    font-size:1.4rem;
+    margin-bottom:20px;
+}
+
+.modal-text{
+    text-align:left;
+    line-height:1.8;
+    color:#333;
+    font-size:1rem;
+    min-height:180px;
+    word-break:break-word;
+}
+
+/* CURSOR */
+
+.cursor{
+    display:inline-block;
+    width:2px;
+    height:1em;
+    background:#333;
+    margin-left:2px;
+    animation:blink .7s infinite;
+    vertical-align:bottom;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+.note{
+    margin-top:20px;
+    color:#888;
+    font-size:.9rem;
+}
+
+#btn-restart{
+    margin-top:25px;
+    display:none;
+}
+
+#btn-restart.show{
+    display:inline-block;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    h1{
+        font-size:1.6rem;
+    }
+
+    .heart{
+        font-size:2rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-hearts" id="bgHearts"></div>
+
+<!-- MENU -->
+<div class="container" id="menu">
+
+    <div class="card">
+
+        <h1> ❤️ Tangkap Hati ❤️</h1>
+
+        <p class="subtitle">
+            Tangkap 50 hati dalam 10 detik!
+        </p>
+
+        <button class="btn" onclick="startGame()">
+            MULAI
+        </button>
+
+    </div>
+
+</div>
+
+<!-- GAME -->
+<div id="game-area">
+
+    <div class="hud">
+
+        <div class="hud-box">
+            ⏰ <span id="timer">10</span>s
+        </div>
+
+        <div class="hud-box">
+            ❤️ <span id="score">0</span>/50
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+
+    <div class="modal-box">
+
+        <div class="modal-emoji" id="modalEmoji">
+            🤪
+        </div>
+
+        <div class="modal-title" id="modalTitle">
+            Yaahh Waktunya Habis!
+        </div>
+
+        <div class="modal-text">
+            <span id="typing"></span>
+            <span class="cursor"></span>
+        </div>
+
+        <div class="note" id="note"></div>
+
+        <button class="btn" id="btn-restart" onclick="resetGame()">
+            Main Lagi ♻️
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================
+   CONFIG
+========================= */
+
+let score = 0;
+let time = 10;
+let active = false;
+
+const target = 50;
+const spawnRate = 180;
+
+/* =========================
+   TEXT
+========================= */
+
+const loseText = `Yaahh waktunya habis 🤪💕
+
+Karena kamu gagal nangkep 50 hati...
+Sekarang kamu harus jadi pacarku 😋❤️
+
+Btw tau gak kenapa minyak namanya Bimoli? 🤭
+
+Karena "Be My Only"
+itu kamuuu ❤️`;
+
+const winText = `WOWWWW KERENNN 🎉💕
+
+Kamu berhasil nangkep 50 hati ❤️
+
+Fix kamu jago bikin orang jatuh cinta 😋✨`;
+
+/* =========================
+   BACKGROUND HEART
+========================= */
+
+function createBg(){
+
+    const wrap = document.getElementById('bgHearts');
+
+    const emojis = ['❤️','💖','💕','💗'];
+
+    for(let i=0;i<20;i++){
+
+        const item = document.createElement('div');
+
+        item.className = 'bg-heart';
+
+        item.innerHTML =
+        emojis[Math.floor(Math.random()*emojis.length)];
+
+        item.style.left = Math.random()*100 + '%';
+
+        item.style.top = Math.random()*100 + '%';
+
+        item.style.animationDelay =
+        Math.random()*4 + 's';
+
+        wrap.appendChild(item);
+    }
+}
+
+createBg();
+
+/* =========================
+   SPAWN HEART
+========================= */
+
+function spawnHeart(){
+
+    if(!active) return;
+
+    const game =
+    document.getElementById('game-area');
+
+    const heart =
+    document.createElement('div');
+
+    heart.className = 'heart';
+
+    heart.innerHTML = '❤️';
+
+    heart.style.left =
+    Math.random()*90 + '%';
+
+    heart.style.top =
+    (10 + Math.random()*75) + '%';
+
+    heart.onclick = () => {
+
+        if(!active) return;
+
+        score++;
+
+        document.getElementById('score')
+        .textContent = score;
+
+        heart.remove();
+
+        if(score >= target){
+            winGame();
+        }
+    };
+
+    game.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },1800);
+}
+
+/* =========================
+   START GAME
+========================= */
+
+let timerInterval;
+
+function startGame(){
+
+    document.getElementById('menu')
+    .style.display = 'none';
+
+    document.getElementById('game-area')
+    .style.display = 'block';
+
+    score = 0;
+    time = 10;
+    active = true;
+
+    document.getElementById('score')
+    .textContent = 0;
+
+    document.getElementById('timer')
+    .textContent = 10;
+
+    timerInterval = setInterval(()=>{
+
+        time--;
+
+        document.getElementById('timer')
+        .textContent = time;
+
+        if(time <= 0){
+            loseGame();
+        }
+
+    },1000);
+
+    const spawner = setInterval(()=>{
+
+        if(!active){
+
+            clearInterval(spawner);
+            return;
+
+        }
+
+        spawnHeart();
+
+    },spawnRate);
+}
+
+/* =========================
+   TYPEWRITER
+========================= */
+
+let typingInterval;
+
+function typeWriter(
+    text,
+    elementId,
+    speed = 35,
+    callback
+){
+
+    clearInterval(typingInterval);
+
+    const element =
+    document.getElementById(elementId);
+
+    const chars = [...text];
+
+    let index = 0;
+
+    element.innerHTML = '';
+
+    typingInterval = setInterval(()=>{
+
+        if(index < chars.length){
+
+            const char = chars[index];
+
+            if(char === '\n'){
+
+                element.innerHTML += '<br>';
+
+            }else{
+
+                element.innerHTML += char;
+
+            }
+
+            index++;
+
+        }else{
+
+            clearInterval(typingInterval);
+
+            if(callback) callback();
+
+        }
+
+    },speed);
+}
+
+/* =========================
+   WIN
+========================= */
+
+function winGame(){
+
+    active = false;
+
+    clearInterval(timerInterval);
+
+    document.querySelectorAll('.heart')
+    .forEach(h=>h.remove());
+
+    document.getElementById('modal')
+    .style.display = 'flex';
+
+    document.getElementById('modalEmoji')
+    .innerHTML = '🎉';
+
+    document.getElementById('modalTitle')
+    .innerHTML = 'Kamu Menang ❤️';
+
+    document.getElementById('note')
+    .innerHTML = '';
+
+    typeWriter(
+        winText,
+        'typing',
+        30,
+        ()=>{
+
+            document.getElementById('btn-restart')
+            .classList.add('show');
+
+        }
+    );
+}
+
+/* =========================
+   LOSE
+========================= */
+
+function loseGame(){
+
+    active = false;
+
+    clearInterval(timerInterval);
+
+    document.querySelectorAll('.heart')
+    .forEach(h=>h.remove());
+
+    document.getElementById('modal')
+    .style.display = 'flex';
+
+    document.getElementById('modalEmoji')
+    .innerHTML = '🤪';
+
+    document.getElementById('modalTitle')
+    .innerHTML = 'Yaahh kalah 😋';
+
+    document.getElementById('note')
+    .innerHTML =
+    `Kamu menangkap ${score} hati dari 50 ❤️`;
+
+    typeWriter(
+        loseText,
+        'typing',
+        35,
+        ()=>{
+
+            document.getElementById('btn-restart')
+            .classList.add('show');
+
+        }
+    );
+}
+
+/* =========================
+   RESET
+========================= */
+
+function resetGame(){
+
+    clearInterval(typingInterval);
+
+    document.getElementById('modal')
+    .style.display = 'none';
+
+    document.getElementById('game-area')
+    .style.display = 'none';
+
+    document.getElementById('menu')
+    .style.display = 'block';
+
+    document.getElementById('btn-restart')
+    .classList.remove('show');
+
+    document.getElementById('typing')
+    .innerHTML = '';
+}
+
+</script>
+
+</body>
+</html>
